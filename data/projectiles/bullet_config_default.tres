@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ProjectileConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/projectile_config.gd" id="1_projectile_config_script"]
+
+[resource]
+script = ExtResource("1_projectile_config_script")
+damage = 20
+life_seconds = 1.2

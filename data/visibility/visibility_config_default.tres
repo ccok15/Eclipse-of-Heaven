@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VisibilityConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/visibility_config.gd" id="1_visibility_script"]
+
+[resource]
+script = ExtResource("1_visibility_script")
+darkness_alpha = 0.96
+near_light_radius = 72.0
+cone_length_at_full_hp = 360.0
+cone_length_scale_at_zero_hp = 0.45
+cone_angle_deg = 78.0

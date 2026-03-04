@@ -1,0 +1,18 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main_script"]
+[ext_resource type="PackedScene" path="res://scenes/arena/Arena.tscn" id="2_arena"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DebugHUD.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DarknessOverlay.tscn" id="4_darkness"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LevelUpOverlay.tscn" id="5_levelup"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main_script")
+
+[node name="Arena" parent="." instance=ExtResource("2_arena")]
+
+[node name="DarknessOverlay" parent="." instance=ExtResource("4_darkness")]
+
+[node name="LevelUpOverlay" parent="." instance=ExtResource("5_levelup")]
+
+[node name="DebugHUD" parent="." instance=ExtResource("3_hud")]

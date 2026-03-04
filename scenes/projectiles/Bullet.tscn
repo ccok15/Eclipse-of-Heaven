@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/projectiles/bullet.gd" id="1_bullet_script"]
+[ext_resource type="Resource" path="res://data/projectiles/bullet_config_default.tres" id="2_bullet_config"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
+radius = 4.0
+
+[node name="Bullet" type="Area2D"]
+script = ExtResource("1_bullet_script")
+config = ExtResource("2_bullet_config")
+collision_layer = 4
+collision_mask = 2
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.6, 1)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bullet")

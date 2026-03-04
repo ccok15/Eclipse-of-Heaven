@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WaveConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/wave_config.gd" id="1_wave_config_script"]
+
+[resource]
+script = ExtResource("1_wave_config_script")
+enemy_spawn_interval = 2.6
+spawn_margin = 80.0

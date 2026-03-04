@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/darkness_overlay.gd" id="1_overlay_script"]
+[ext_resource type="Shader" path="res://shaders/ui/darkness_overlay.gdshader" id="2_overlay_shader"]
+[ext_resource type="Resource" path="res://data/visibility/visibility_config_default.tres" id="3_visibility_config"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_overlay"]
+shader = ExtResource("2_overlay_shader")
+
+[node name="DarknessOverlay" type="CanvasLayer"]
+script = ExtResource("1_overlay_script")
+layer = 5
+config = ExtResource("3_visibility_config")
+
+[node name="Overlay" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+material = SubResource("ShaderMaterial_overlay")
+color = Color(1, 1, 1, 1)
