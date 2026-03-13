@@ -2,6 +2,12 @@ extends Node2D
 
 @export var player_scene: PackedScene
 @export var basic_enemy_scene: PackedScene
+@export var normal_enemy_configs: Array[Resource] = [
+	preload("res://data/enemies/basic_enemy_config_default.tres"),
+	preload("res://data/enemies/p1_enemy_b_disturb_hound.tres"),
+	preload("res://data/enemies/p1_enemy_c_shell_bug.tres"),
+	preload("res://data/enemies/p1_enemy_e_swarm_rat.tres"),
+]
 @export var wave_config: Resource
 
 @onready var player_spawn: Marker2D = $PlayerSpawn
@@ -52,6 +58,9 @@ func _on_enemy_spawn_timer_timeout() -> void:
 	if basic_enemy_scene == null:
 		return
 	var enemy: Node2D = basic_enemy_scene.instantiate()
+	var picked_config: Resource = _pick_normal_enemy_config()
+	if picked_config != null:
+		enemy.set("config", picked_config)
 	enemy.global_position = _pick_spawn_position()
 	enemy_container.add_child(enemy)
 
@@ -104,6 +113,30 @@ func _spawn_elite_enemy(elite_scene: PackedScene = null) -> void:
 	elite_enemy.global_position = _pick_spawn_position()
 	_apply_elite_tuning(elite_enemy)
 	enemy_container.add_child(elite_enemy)
+
+func _pick_normal_enemy_config() -> Resource:
+	if normal_enemy_configs.is_empty():
+		return null
+
+	var total_weight: int = 0
+	for enemy_config in normal_enemy_configs:
+		if enemy_config == null:
+			continue
+		total_weight += max(enemy_config.spawn_weight, 1)
+
+	if total_weight <= 0:
+		return normal_enemy_configs[randi() % normal_enemy_configs.size()]
+
+	var roll: int = randi() % total_weight
+	var running_weight: int = 0
+	for enemy_config in normal_enemy_configs:
+		if enemy_config == null:
+			continue
+		running_weight += max(enemy_config.spawn_weight, 1)
+		if roll < running_weight:
+			return enemy_config
+
+	return normal_enemy_configs[0]
 
 func _apply_elite_tuning(enemy: Node2D) -> void:
 	if enemy.has_method("set"):

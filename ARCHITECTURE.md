@@ -22,7 +22,7 @@
 - `Main.tscn`：组合 Arena、DarknessOverlay、LevelUpOverlay 与 DebugHUD。
 - `Arena.tscn`：玩家生成与敌人定时生成。
 - `Player.tscn`：输入、移动、瞄准、射击、受伤。
-- `BasicEnemy.tscn`：追击与接触伤害。
+- `BasicEnemy.tscn`：基础敌人通用骨架，现承载 P1 四种普通怪的占位表现与六状态行为。
 - `Bullet.tscn`：弹速飞行与命中伤害。
 - `DebugHUD.tscn`：运行时调试信息展示。
 - `DarknessOverlay.tscn`：全屏黑幕、手电扇形与近身弱光圈渲染。
@@ -30,11 +30,11 @@
 
 ## 关键脚本职责
 - `scripts/core/game_flow.gd`：全局状态机、计时与击杀统计。
-- `scripts/arena/arena.gd`：对局启动、重开、刷怪。
+- `scripts/arena/arena.gd`：对局启动、重开、按权重刷出多种普通敌人。
 - `scripts/arena/wave_director.gd`：按时间触发精英波请求（5分钟）。
 - `scripts/arena/elite_cycle_manager.gd`：精英波状态切换与周期结算过渡。
 - `scripts/player/player.gd`：玩家主控制逻辑。
-- `scripts/enemies/basic_enemy.gd`：基础敌人行为。
+- `scripts/enemies/basic_enemy.gd`：基础敌人六状态行为、占位外观、血量点显示与群体特性处理。
 - `scripts/projectiles/bullet.gd`：子弹逻辑。
 - `scripts/ui/debug_hud.gd`：调试HUD绑定 GameFlow 信号。
 - `scripts/ui/darkness_overlay.gd`：根据玩家位置、鼠标瞄准朝向、血量实时驱动黑幕 Shader。

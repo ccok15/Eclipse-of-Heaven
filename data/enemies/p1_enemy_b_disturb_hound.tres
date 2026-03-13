@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_config.gd" id="1_enemy_config_script"]
+
+[resource]
+script = ExtResource("1_enemy_config_script")
+enemy_code = "B"
+display_name = "扰光犬"
+display_color = Color(0.96, 0.58, 0.2, 1)
+shape_kind = 1
+display_scale = 0.95
+hp_pip_count = 2
+spawn_weight = 3
+direct_chase_spawn_chance = 1.0
+move_speed = 84.0
+max_hp = 40
+contact_damage = 6
+contact_interval = 0.55
+contact_range = 20.0
+detection_range = 420.0
+disengage_range = 520.0
+attack_windup = 0.12
+attack_recover = 0.18
+hit_stun_time = 0.04
+pack_bonus_radius = 0.0
+pack_speed_bonus_per_ally = 0.0
+max_pack_bonus_allies = 0

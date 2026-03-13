@@ -4,8 +4,24 @@
 
 [resource]
 script = ExtResource("1_enemy_config_script")
+enemy_code = "A"
+display_name = "追猎体"
+display_color = Color(0.92, 0.36, 0.36, 1)
+shape_kind = 0
+display_scale = 1.0
+hp_pip_count = 3
+spawn_weight = 5
 move_speed = 62.0
-max_hp = 20
-contact_damage = 10
-contact_interval = 1.0
-contact_range = 26.0
+max_hp = 60
+contact_damage = 8
+contact_interval = 0.7
+contact_range = 22.0
+detection_range = 320.0
+disengage_range = 460.0
+direct_chase_spawn_chance = 0.85
+attack_windup = 0.2
+attack_recover = 0.25
+hit_stun_time = 0.08
+pack_bonus_radius = 0.0
+pack_speed_bonus_per_ally = 0.0
+max_pack_bonus_allies = 0

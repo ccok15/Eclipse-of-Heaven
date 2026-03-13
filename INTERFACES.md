@@ -32,8 +32,8 @@
   - `enter_elite_wave(elite_scene)`
   - `exit_elite_wave()`
   - `get_enemy_count()`
-- 输入预期：已配置 `player_scene` 与 `basic_enemy_scene`。
-- 输出效果：生成玩家、定时生成敌人、重置本局。
+- 输入预期：已配置 `player_scene`、`basic_enemy_scene`，并可选配置 `normal_enemy_configs` 作为普通怪资源池。
+- 输出效果：生成玩家、按权重随机刷出普通敌人、重置本局。
 - 依赖项：`GameFlow`。
 
 ## WaveDirector
@@ -65,8 +65,11 @@
 - 对外信号/事件：无。
 - 可调用公开方法：
   - `take_damage(value)`
-- 输入预期：正整数伤害值。
-- 输出效果：扣血、死亡并上报击杀。
+  - `get_debug_state_name()`
+  - `get_enemy_code()`
+  - `get_display_name()`
+- 输入预期：正整数伤害值，以及 `EnemyConfig` 中定义的外观/行为参数。
+- 输出效果：在 `IDLE/CHASE/WINDUP/ATTACK/RECOVER/STUN` 间切换；显示中文名和血量点；扣血、进入受击硬直、死亡并上报击杀。
 - 依赖项：玩家分组 `player`，`GameFlow`。
 
 ## Bullet

@@ -25,3 +25,17 @@
 - 变更摘要：升级弹窗改为渐进过渡（遮罩淡入 + 面板缩放淡入 + 渐出），并新增未来美术贴图占位接口。
 - 玩家可见影响：三选一不再瞬间跳出，视觉更平滑；后续可直接挂 `future_panel_art_texture` 替换占位外观。
 - 回滚提示：回退 `level_up_overlay.gd` 的 Tween 逻辑，并删除 `LevelUpOverlay.tscn` 的 `ArtSlot` 节点。
+
+## 2026-03-07
+- 变更摘要：新增第一种普通敌人独立设计文档，明确状态机、参数建议值、调参副作用、验证标准与实现映射。
+- 玩家可见影响：本次仅文档设计，不改变当前游戏运行时行为；后续实现将按统一规格推进，减少返工。
+- 回滚提示：删除 `ENEMY_TYPE_01_BASIC.md` 并移除 `ENEMY_DESIGN.md` 的“当前实现基线”章节即可回退。
+- 变更摘要：`BasicEnemy` 按敌人01规格接入六状态行为，新增前摇、后摇、受击硬直与侦测/脱战参数资源化。
+- 玩家可见影响：普通敌人不再是单纯贴脸追击；现在会先追击、再前摇攻击，受击时有明显停顿反馈，整体更可读。
+- 回滚提示：回退 `scripts/enemies/basic_enemy.gd`、`scripts/data/enemy_config.gd`、`data/enemies/basic_enemy_config_default.tres` 以及接口文档对应条目。
+- 变更摘要：调整普通敌人出生行为为“多数直扑玩家、少数保留徘徊性格”，新增 `direct_chase_spawn_chance` 参数。
+- 玩家可见影响：开局整体压迫更符合肉鸽节奏，但仍会混入少量徘徊个体，避免敌人全都同质化。
+- 回滚提示：回退 `scripts/enemies/basic_enemy.gd`、`scripts/data/enemy_config.gd`、`data/enemies/basic_enemy_config_default.tres` 与敌人设计文档相关段落。
+- 变更摘要：实现 P1 四种普通怪（追猎体、扰光犬、钝壳虫、群袭鼠），接入不同几何外形、颜色、中文名称、血量点与加权刷怪。
+- 玩家可见影响：现在刷出的普通怪不再只有一种红色方块；你能直接在场上分辨怪物类型，并看到各自剩余血量点。群袭鼠还会因同类抱团而变快。
+- 回滚提示：回退 `scenes/enemies/BasicEnemy.tscn`、`scripts/enemies/basic_enemy.gd`、`scripts/arena/arena.gd`、`scripts/data/enemy_config.gd` 和新增的 `data/enemies/p1_*.tres`。
