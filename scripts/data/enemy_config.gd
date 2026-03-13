@@ -6,3 +6,5 @@ class_name EnemyConfig
 @export var contact_damage: int = 10
 @export var contact_interval: float = 0.8
 @export var contact_range: float = 26.0
+@export var xp_reward: int = 10
+@export_enum("fearful", "neutral", "seeker") var light_affinity: String = "fearful"

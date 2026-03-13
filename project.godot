@@ -17,6 +17,9 @@ config/features=PackedStringArray("4.6")
 [autoload]
 
 GameFlow="*res://scripts/core/game_flow.gd"
+ProgressionManager="*res://scripts/core/progression_manager.gd"
+LightRuntime="*res://scripts/core/light_runtime.gd"
+ActiveSkillManager="*res://scripts/core/active_skill_manager.gd"
 
 [display]
 

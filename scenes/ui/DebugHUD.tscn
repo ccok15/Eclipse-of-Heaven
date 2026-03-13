@@ -9,8 +9,20 @@ layer = 20
 [node name="MarginContainer" type="MarginContainer" parent="."]
 offset_left = 12.0
 offset_top = 10.0
-offset_right = 340.0
-offset_bottom = 170.0
+offset_right = 460.0
+offset_bottom = 260.0
 
-[node name="DebugLabel" type="Label" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+theme_override_constants/separation = 6
+
+[node name="XPLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+text = "Lv 0 | XP 0/40"
+
+[node name="XPBar" type="ProgressBar" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 18)
+value = 0.0
+show_percentage = false
+
+[node name="DebugLabel" type="Label" parent="MarginContainer/VBoxContainer"]
 text = "状态: --\n时间: --\nHP --/--\n击杀: --"
+autowrap_mode = 2

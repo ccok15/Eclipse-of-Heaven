@@ -6,9 +6,11 @@ extends Area2D
 
 var direction: Vector2 = Vector2.RIGHT
 var speed: float = 600.0
+var remaining_pierces: int = 0
 
 func _ready() -> void:
 	_apply_config()
+	_apply_runtime_modifiers()
 	body_entered.connect(_on_body_entered)
 
 func setup(new_direction: Vector2, new_speed: float) -> void:
@@ -24,6 +26,9 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("enemy") and body.has_method("take_damage"):
 		body.take_damage(damage)
+		if remaining_pierces > 0:
+			remaining_pierces -= 1
+			return
 		queue_free()
 
 func _apply_config() -> void:
@@ -31,3 +36,7 @@ func _apply_config() -> void:
 		return
 	damage = int(config.get("damage"))
 	life_seconds = float(config.get("life_seconds"))
+
+func _apply_runtime_modifiers() -> void:
+	damage = int(round(float(damage) * ProgressionManager.get_bullet_damage_multiplier()))
+	remaining_pierces = ProgressionManager.get_bullet_pierce_bonus()

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ActiveSkillConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/active_skill_config.gd" id="1_skill_script"]
+
+[resource]
+script = ExtResource("1_skill_script")
+skill_id = &"sky_eye"
+title = "天眼"
+description = "全图视野 1 秒（黑幕暂时消失）。"
+implemented = true
+cast_key_label = "Space"
+base_cooldown_seconds = 10.0
+base_duration_seconds = 1.0
+duration_upgrade_step = 1.0
+cooldown_upgrade_step = 2.0
+max_duration_upgrades = 3
+max_cooldown_upgrades = 3

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ProgressionConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/progression_config.gd" id="1_progression_config_script"]
+
+[resource]
+script = ExtResource("1_progression_config_script")
+level_thresholds = PackedInt32Array(40, 90, 160, 250)

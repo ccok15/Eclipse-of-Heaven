@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/active_skill_overlay.gd" id="1_active_skill_overlay_script"]
+
+[node name="ActiveSkillOverlay" type="CanvasLayer"]
+script = ExtResource("1_active_skill_overlay_script")
+layer = 29
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Tint" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.08, 0.08, 0.42)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(560, 260)
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+text = "精英奖励 · 选择一个主动技能"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+text = "当前只实现了天眼，其余两个是可选择的占位技能（按 1/2/3 选择）"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Options" type="HBoxContainer" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Option1" type="Button" parent="Root/Center/Panel/VBox/Options"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 90)
+text = "1. 主动技能 A"
+
+[node name="Option2" type="Button" parent="Root/Center/Panel/VBox/Options"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 90)
+text = "2. 主动技能 B"
+
+[node name="Option3" type="Button" parent="Root/Center/Panel/VBox/Options"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 90)
+text = "3. 主动技能 C"

@@ -23,6 +23,7 @@ func _ready() -> void:
 	_apply_future_art()
 	GameFlow.upgrade_choice_started.connect(_on_upgrade_choice_started)
 	GameFlow.upgrade_choice_ended.connect(_on_upgrade_choice_ended)
+	ProgressionManager.upgrade_offer_generated.connect(_on_upgrade_offer_generated)
 	option_1.pressed.connect(_on_select.bind(0))
 	option_2.pressed.connect(_on_select.bind(1))
 	option_3.pressed.connect(_on_select.bind(2))
@@ -38,8 +39,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				_on_select(1)
 			KEY_3:
 				_on_select(2)
-			KEY_ESCAPE:
-				GameFlow.end_upgrade_choice()
 
 func _on_upgrade_choice_started() -> void:
 	visible = true
@@ -53,6 +52,11 @@ func _on_upgrade_choice_ended() -> void:
 func _on_select(option_index: int) -> void:
 	GameFlow.select_upgrade_option(option_index)
 
+func _on_upgrade_offer_generated(options: Array) -> void:
+	_apply_option_label(option_1, options, 0)
+	_apply_option_label(option_2, options, 1)
+	_apply_option_label(option_3, options, 2)
+
 func _prepare_hidden_state() -> void:
 	root.modulate.a = 1.0
 	tint.modulate.a = 0.0
@@ -65,6 +69,20 @@ func _set_options_enabled(enabled: bool) -> void:
 	option_1.disabled = not enabled
 	option_2.disabled = not enabled
 	option_3.disabled = not enabled
+
+func _apply_option_label(button: Button, options: Array, option_index: int) -> void:
+	if option_index >= options.size():
+		button.text = "未提供"
+		button.disabled = true
+		return
+
+	var option_data: Dictionary = options[option_index]
+	button.text = "%d. %s\n%s\n%s" % [
+		option_index + 1,
+		String(option_data["title"]),
+		String(option_data["description"]),
+		String(option_data["stack_text"]),
+	]
 
 func _play_open_transition() -> void:
 	if transition_tween != null:

@@ -45,7 +45,7 @@ func _spawn_player_if_missing() -> void:
 func _on_enemy_spawn_timer_timeout() -> void:
 	if GameFlow.state == GameFlow.GameState.PLAYER_DEAD:
 		return
-	if GameFlow.state == GameFlow.GameState.UPGRADE_SELECT:
+	if GameFlow.is_choice_active():
 		return
 	if elite_active:
 		return
@@ -106,6 +106,7 @@ func _spawn_elite_enemy(elite_scene: PackedScene = null) -> void:
 	enemy_container.add_child(elite_enemy)
 
 func _apply_elite_tuning(enemy: Node2D) -> void:
+	enemy.add_to_group("elite")
 	if enemy.has_method("set"):
 		var cfg: Resource = enemy.get("config")
 		if cfg != null:
@@ -115,6 +116,7 @@ func _apply_elite_tuning(enemy: Node2D) -> void:
 				elite_cfg.set("contact_damage", int(cfg.get("contact_damage")) * 2)
 				elite_cfg.set("move_speed", float(cfg.get("move_speed")) * 0.85)
 				elite_cfg.set("contact_interval", float(cfg.get("contact_interval")) * 0.85)
+				elite_cfg.set("xp_reward", int(cfg.get("xp_reward")) * 4)
 				enemy.set("config", elite_cfg)
 
 	enemy.scale = Vector2(1.5, 1.5)

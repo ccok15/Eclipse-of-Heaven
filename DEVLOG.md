@@ -25,3 +25,39 @@
 - 变更摘要：升级弹窗改为渐进过渡（遮罩淡入 + 面板缩放淡入 + 渐出），并新增未来美术贴图占位接口。
 - 玩家可见影响：三选一不再瞬间跳出，视觉更平滑；后续可直接挂 `future_panel_art_texture` 替换占位外观。
 - 回滚提示：回退 `level_up_overlay.gd` 的 Tween 逻辑，并删除 `LevelUpOverlay.tscn` 的 `ArtSlot` 节点。
+
+## 2026-03-09
+- 变更摘要：新增 `ProgressionManager` 射击升级正式运行时链路，`L` 调试触发的三选一会显示真实升级项并立刻改变射速、弹速、伤害与穿透。
+- 玩家可见影响：升级不再只是占位文案，选择后能立刻感到射击手感变化。
+- 回滚提示：移除 `scripts/core/progression_manager.gd` Autoload，并回退 `Player/Bullet/LevelUpOverlay/DebugHUD/Main` 对成长系统的接入。
+- 变更摘要：新增 `ProgressionConfig` 与 `data/progression/`，接入击杀经验、真实经验条与达阈值自动升级触发。
+- 玩家可见影响：击杀小怪后会积累经验，HUD 有可见经验条，经验满时会自动进入极慢时停三选一。
+- 回滚提示：删除 `scripts/data/progression_config.gd` 与 `data/progression/`，并回退 `BasicEnemy/ProgressionManager/DebugHUD` 的 XP 逻辑。
+
+## 2026-03-12
+- 变更摘要：新增 `LightRuntime`，将枪瞄准与灯光转向拆开，主灯改为独立追鼠标；近身弱光圈与主灯共享同样的减速与光照伤害判定。
+- 玩家可见影响：枪仍会瞬时跟随鼠标，但灯会带有明显追赶感；贴近玩家的怪也会吃到与主灯一致的减速和 DOT。
+- 回滚提示：移除 `scripts/core/light_runtime.gd` Autoload，并回退 `Player/DarknessOverlay/Shader` 的灯光方向改动。
+- 变更摘要：灯光升级并入同一个三选一池，当前包含主灯宽度、主灯长度、畏光怪减速、光照伤害、转向速度和近身补灯 6 项升级；已移除“背光”升级项。
+- 玩家可见影响：玩家现在可以把灯从“信息工具”一路堆成“控场 + 补刀甚至主输出”的成长路线，而且成长重点更集中。
+- 回滚提示：回退 `scripts/core/progression_manager.gd` 的灯光升级定义与 `VisibilityConfig` 新增字段。
+- 变更摘要：基础敌人新增 `light_affinity`，当前基础怪默认是 `fearful`，支持受光减速与周期性光照伤害。
+- 玩家可见影响：被灯照住的普通怪会更慢，也会在后期灯伤成型后持续掉血。
+- 回滚提示：回退 `scripts/data/enemy_config.gd`、`scripts/enemies/basic_enemy.gd` 与 `data/enemies/basic_enemy_config_default.tres` 的受光逻辑。
+- 变更摘要：输出升级数值 Excel 到 `output/spreadsheet/demo_upgrade_balance_v1.xlsx`，仅包含已实现项。
+- 玩家可见影响：项目现在有可直接维护的升级数值基表，后续调参更容易统一。
+- 回滚提示：删除 `output/spreadsheet/demo_upgrade_balance_v1.xlsx` 即可移除本次表格交付。
+- 变更摘要：在 `planning_document/` 新增《升级系统策划（当前实现版）》文档，汇总当前全部已实现升级、基础规则和抽取逻辑。
+- 玩家可见影响：后续可直接在项目内维护升级策划，不必反复从代码里倒推当前规则。
+- 回滚提示：删除 `planning_document/升级系统策划_当前实现版.docx` 即可移除本次文档交付。
+
+## 2026-03-13
+- 变更摘要：Demo 正式移除记忆碎片链路，主动技能改回“精英击败奖励三选一”；新增 `ActiveSkillManager`、`ActiveSkillOverlay`、主动技能资源和 `K` 调试入口。
+- 玩家可见影响：现在无需等待正式精英分支完成，也可以通过占位精英死亡或 `K` 键直接测试主动技能选择流程。
+- 回滚提示：移除 `scripts/core/active_skill_manager.gd`、`scenes/ui/ActiveSkillOverlay.tscn`、`scripts/ui/active_skill_overlay.gd`、`data/active_skills/`，并回退 `GameFlow/Main/Player/BasicEnemy/DebugHUD` 对主动技能的接入。
+- 变更摘要：首个主动技能“天眼”接入，支持空格释放、全图显形 1 秒、10 秒独立冷却，以及头顶倒计时/`READY` 文本展示。
+- 玩家可见影响：学会天眼后可临时看见全图，黑幕会完整消失；冷却期间会在玩家头顶看到倒计时。
+- 回滚提示：回退 `ActiveSkillManager` 的天眼逻辑，并移除 `DarknessOverlay` 对全图显形状态的判断。
+- 变更摘要：天眼的两条升级分支已并入普通三选一池，只有在学会天眼后才会出现；另外两个主动技能当前保留为“可选择但无效果”的占位项。
+- 玩家可见影响：击败精英后不只会得到一个按钮，后续普通升级中也能继续强化天眼；占位技能可选但不会产生效果。
+- 回滚提示：回退 `scripts/core/progression_manager.gd` 中的 `sky_eye_duration/sky_eye_cooldown` 定义，并移除主动技能占位资源。

@@ -13,24 +13,33 @@ extends CharacterBody2D
 var current_hp: int
 var shoot_cooldown: float = 0.0
 var hit_invuln_left: float = 0.0
+var weapon_aim_angle: float = 0.0
+var active_skill_was_pressed: bool = false
 @onready var body_visual: CanvasItem = $Body
+@onready var cooldown_label: Label = $CooldownLabel
 
 func _ready() -> void:
 	add_to_group("player")
 	_apply_config()
 	current_hp = max_hp
+	weapon_aim_angle = global_rotation
 	GameFlow.notify_player_hp(current_hp, max_hp)
 
 func _physics_process(delta: float) -> void:
-	if GameFlow.upgrade_choice_active:
+	if GameFlow.is_choice_active():
 		velocity = Vector2.ZERO
 		move_and_slide()
+		_update_facing()
 		_update_timers(delta)
+		_update_active_skill_label()
+		active_skill_was_pressed = Input.is_key_pressed(KEY_SPACE)
 		return
 	_update_movement()
 	_update_facing()
 	_update_timers(delta)
+	_try_cast_active_skill()
 	_try_shoot()
+	_update_active_skill_label()
 
 func _update_movement() -> void:
 	var x: int = int(Input.is_key_pressed(KEY_D)) - int(Input.is_key_pressed(KEY_A))
@@ -40,7 +49,8 @@ func _update_movement() -> void:
 	move_and_slide()
 
 func _update_facing() -> void:
-	look_at(get_global_mouse_position())
+	weapon_aim_angle = (get_global_mouse_position() - global_position).angle()
+	rotation = weapon_aim_angle
 
 func _update_timers(delta: float) -> void:
 	shoot_cooldown = max(shoot_cooldown - delta, 0.0)
@@ -54,18 +64,20 @@ func _try_shoot() -> void:
 		return
 	if shoot_cooldown > 0.0:
 		return
-	shoot_cooldown = shoot_interval
+	var current_shoot_interval: float = _get_current_shoot_interval()
+	var current_bullet_speed: float = _get_current_bullet_speed()
+	shoot_cooldown = current_shoot_interval
 	var bullet: Area2D = bullet_scene.instantiate()
-	var aim_dir: Vector2 = (get_global_mouse_position() - global_position).normalized()
+	var aim_dir: Vector2 = Vector2.RIGHT.rotated(weapon_aim_angle)
 	bullet.global_position = global_position + aim_dir * shoot_offset
 	if bullet.has_method("setup"):
-		bullet.setup(aim_dir, bullet_speed)
+		bullet.setup(aim_dir, current_bullet_speed)
 	get_tree().current_scene.add_child(bullet)
 
 func take_damage(value: int) -> void:
 	if value <= 0:
 		return
-	if GameFlow.upgrade_choice_active:
+	if GameFlow.is_choice_active():
 		return
 	if hit_invuln_left > 0.0:
 		return
@@ -94,3 +106,30 @@ func _update_invuln_blink() -> void:
 		body_visual.visible = (blink_phase % 2) == 0
 		return
 	body_visual.visible = true
+
+func _get_current_shoot_interval() -> float:
+	return ProgressionManager.get_current_shoot_interval(shoot_interval)
+
+func _get_current_bullet_speed() -> float:
+	return ProgressionManager.get_current_bullet_speed(bullet_speed)
+
+func get_weapon_aim_angle() -> float:
+	return weapon_aim_angle
+
+func _try_cast_active_skill() -> void:
+	var is_pressed: bool = Input.is_key_pressed(KEY_SPACE)
+	if is_pressed and not active_skill_was_pressed:
+		ActiveSkillManager.try_cast_equipped_skill()
+	active_skill_was_pressed = is_pressed
+
+func _update_active_skill_label() -> void:
+	if cooldown_label == null:
+		return
+	var head_text: String = ActiveSkillManager.get_head_label_text()
+	if head_text.is_empty():
+		cooldown_label.visible = false
+		return
+	cooldown_label.visible = true
+	cooldown_label.text = head_text
+	cooldown_label.global_position = global_position + Vector2(-28.0, -64.0)
+	cooldown_label.rotation = 0.0

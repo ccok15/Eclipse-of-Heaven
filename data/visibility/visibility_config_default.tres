@@ -6,6 +6,10 @@
 script = ExtResource("1_visibility_script")
 darkness_alpha = 0.96
 near_light_radius = 72.0
-cone_length_at_full_hp = 360.0
+cone_length_at_full_hp = 300.0
 cone_length_scale_at_zero_hp = 0.45
-cone_angle_deg = 78.0
+cone_angle_deg = 64.0
+light_turn_speed_deg_per_second = 300.0
+fearful_light_slow_ratio = 0.1
+fearful_light_damage_per_second = 0.0
+light_damage_tick_seconds = 0.25

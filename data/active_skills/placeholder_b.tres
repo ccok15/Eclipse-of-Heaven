@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ActiveSkillConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/active_skill_config.gd" id="1_skill_script"]
+
+[resource]
+script = ExtResource("1_skill_script")
+skill_id = &"placeholder_b"
+title = "占位技能 B"
+description = "开发中。当前可选择，但不会产生任何效果。"
+implemented = false
+cast_key_label = "Space"
+base_cooldown_seconds = 0.0
+base_duration_seconds = 0.0
+duration_upgrade_step = 0.0
+cooldown_upgrade_step = 0.0
+max_duration_upgrades = 0
+max_cooldown_upgrades = 0

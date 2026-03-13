@@ -13,4 +13,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			if arena.has_method("restart_run"):
 				arena.restart_run()
 		elif event.keycode == KEY_L:
-			GameFlow.begin_upgrade_choice()
+			ProgressionManager.begin_debug_upgrade_choice()
+		elif event.keycode == KEY_K:
+			ActiveSkillManager.begin_debug_reward_choice()
