@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_config.gd" id="1_enemy_config_script"]
+
+[resource]
+script = ExtResource("1_enemy_config_script")
+enemy_code = "E"
+display_name = "群袭鼠"
+display_color = Color(0.35, 0.78, 0.52, 1)
+shape_kind = 3
+display_scale = 0.88
+hp_pip_count = 2
+spawn_weight = 4
+direct_chase_spawn_chance = 0.9
+move_speed = 68.0
+max_hp = 40
+contact_damage = 7
+contact_interval = 0.65
+contact_range = 20.0
+detection_range = 360.0
+disengage_range = 500.0
+attack_windup = 0.16
+attack_recover = 0.18
+hit_stun_time = 0.05
+pack_bonus_radius = 110.0
+pack_speed_bonus_per_ally = 0.08
+max_pack_bonus_allies = 3

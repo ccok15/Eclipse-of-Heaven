@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_config.gd" id="1_enemy_config_script"]
+
+[resource]
+script = ExtResource("1_enemy_config_script")
+enemy_code = "C"
+display_name = "钝壳虫"
+display_color = Color(0.57, 0.46, 0.28, 1)
+shape_kind = 2
+display_scale = 1.25
+hp_pip_count = 5
+spawn_weight = 2
+direct_chase_spawn_chance = 0.9
+move_speed = 48.0
+max_hp = 100
+contact_damage = 10
+contact_interval = 0.85
+contact_range = 24.0
+detection_range = 300.0
+disengage_range = 460.0
+attack_windup = 0.24
+attack_recover = 0.32
+hit_stun_time = 0.12
+pack_bonus_radius = 0.0
+pack_speed_bonus_per_ally = 0.0
+max_pack_bonus_allies = 0
